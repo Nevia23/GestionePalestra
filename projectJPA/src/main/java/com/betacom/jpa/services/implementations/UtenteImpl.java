@@ -5,12 +5,13 @@ import java.util.List;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.betacom.jpa.dto.input.LoginReq;
 import com.betacom.jpa.dto.input.UtenteReq;
+import com.betacom.jpa.dto.output.LoginDTO;
 import com.betacom.jpa.dto.output.UtenteDTO;
 import com.betacom.jpa.enums.Roles;
 import com.betacom.jpa.exceptions.AcademyException;
 import com.betacom.jpa.mapper.UtenteMap;
-import com.betacom.jpa.models.Socio;
 import com.betacom.jpa.models.Utente;
 import com.betacom.jpa.repositories.IUtenteRepository;
 import com.betacom.jpa.services.interfaces.IUtenteServices;
@@ -77,6 +78,21 @@ public class UtenteImpl implements IUtenteServices {
 		Utente ut = utenteR.findById(username)
 				.orElseThrow(() -> new AcademyException("Utente non trovato"));
 		return UtenteMap.buildUtenteDTO(ut);
+	}
+
+	@Override
+	public LoginDTO login(LoginReq req) throws Exception {
+		log.debug("login {}", req);
+		// leggo l'utente
+		Utente ut = utenteR.findById(req.getUsername())
+				.orElseThrow(() -> new AcademyException("Utente/password invalida"));
+		
+		if (!passwordEncoder.matches(req.getPassword(), ut.getPwd()))
+			throw new AcademyException("Utente/password invalida");
+		
+		return LoginDTO.builder()
+				.role(ut.getRole().toString())
+				.build();
 	}
 
 }
