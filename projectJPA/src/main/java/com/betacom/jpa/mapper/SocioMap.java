@@ -2,7 +2,6 @@ package com.betacom.jpa.mapper;
 
 import java.util.List;
 
-import com.betacom.jpa.dto.output.CertificatoDTO;
 import com.betacom.jpa.dto.output.SocioDTO;
 import com.betacom.jpa.models.Socio;
 
@@ -15,11 +14,8 @@ public class SocioMap {
 				.nome(s.getNome())
 				.codiceFiscale(s.getCodiceFiscale())
 				.email(s.getEmail())
-				.certificato(s.getCertificato() == null ? null : CertificatoDTO.builder()
-						.id(s.getCertificato().getId())
-						.dataCertificato(s.getCertificato().getDataCertificato())
-						.tipo(s.getCertificato().getTipo() ? "agonistico" : "normale")
-						.build())
+				.certificato(s.getCertificato() == null ? null
+	                    : CertificatoMap.buildCertificatoDTO(s.getCertificato()))
 				.abbonamento(AbbonamentoMap.buildAbbonamentoDTO(s.getAbbonamento()))
 				.build();				
 	}

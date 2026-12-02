@@ -24,8 +24,7 @@ public class CertificatoMap {
 
         return CertificatoDTO.builder()
                 .id(c.getId())
-                .tipo(c.getTipo() == null || !c.getTipo()
-                        ? "normale" : "agonistico")
+                .tipo(c.getTipo() == null || !c.getTipo() ? "normale" : "agonistico")
                 .dataCertificato(c.getDataCertificato())
                 .validitaCertificato(c.getValiditaCertificato())
                 .socioID(socioID)
